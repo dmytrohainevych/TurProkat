@@ -10,23 +10,49 @@
 	<meta property="og:title" content="ТурПрокат — оренда туристичного спорядження">
 	<meta property="og:description" content="Підберіть спорядження під маршрут, сезон і склад групи та розрахуйте вартість оренди.">
 	<title>ТурПрокат — оренда туристичного спорядження</title>
+	<script>
+		(() => {
+			const root = document.documentElement;
+			const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+			let theme = prefersDark ? "dark" : "light";
+			let preference = "system";
+
+			try {
+				const savedTheme = localStorage.getItem("turprokat-theme");
+				if (savedTheme === "light" || savedTheme === "dark") {
+					theme = savedTheme;
+					preference = "user";
+				}
+			} catch (error) {
+				console.warn("Theme preference could not be read:", error);
+			}
+
+			root.dataset.theme = theme;
+			root.dataset.themePreference = preference;
+		})();
+	</script>
 	<link rel="icon" type="image/png" href="assets/images/favicon.png?v=4">
 	<link rel="shortcut icon" type="image/png" href="assets/images/favicon.png?v=4">
 	<link rel="apple-touch-icon" href="assets/images/favicon.png?v=4">
+	<link rel="preconnect" href="https://cdn.jsdelivr.net">
+	<link rel="preconnect" href="https://images.unsplash.com">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
-	<script src="https://cdn.tailwindcss.com"></script>
+	<link rel="stylesheet" href="css/tailwind.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="css/style.css?v=2">
+	<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body class="page-shell">
 	<!-- Landmarks допомагають допоміжним технологіям розпізнавати області сторінки. -->
 	<header class="sticky top-0 z-50 border-b border-black/10 bg-[#f8f8f3]">
 		<div class="mx-auto flex max-w-6xl items-center justify-between gap-5 px-5 py-3">
 			<a class="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#203c31]" href="#top" aria-label="ТурПрокат — на головну">
-				<img src="assets/images/logo.png" alt="" class="block h-auto w-[160px] max-w-full object-contain">
+				<span class="brand-logo">
+					<img src="assets/images/logo-optimized.png" alt="" aria-hidden="true" width="512" height="154" class="brand-logo-full">
+					<img src="assets/images/logo-optimized.png" alt="" aria-hidden="true" width="512" height="154" class="brand-logo-wordmark">
+				</span>
 			</a>
 
 			<nav class="hidden items-center gap-6 md:ml-auto md:flex" aria-label="Головна навігація">
@@ -38,6 +64,16 @@
 			</nav>
 
 			<a class="hidden min-h-11 items-center justify-center gap-2 rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315747] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31] md:inline-flex" href="#calculator">Розрахувати оренду</a>
+
+			<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Темна тема" aria-pressed="false" title="Увімкнути темну тему">
+				<svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+				</svg>
+				<svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+					<circle cx="12" cy="12" r="4"></circle>
+					<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+				</svg>
+			</button>
 
 			<details class="relative md:hidden">
 				<summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md text-[#203c31] transition-colors hover:bg-[#e8ece7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" aria-label="Відкрити меню">
@@ -70,9 +106,18 @@
 						</div>
 					</div>
 					<div class="hero-visual">
-						<img src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&amp;fit=crop&amp;w=2000&amp;q=85" alt="" aria-hidden="true">
-						<video autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&amp;fit=crop&amp;w=2000&amp;q=85" aria-hidden="true">
-							<source src="https://videos.pexels.com/video-files/28267635/12344963_1920_1080_25fps.mp4" type="video/mp4">
+						<img
+							src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&amp;fit=crop&amp;w=1280&amp;q=75"
+							srcset="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&amp;fit=crop&amp;w=640&amp;q=75 640w,
+								https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&amp;fit=crop&amp;w=960&amp;q=75 960w,
+								https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&amp;fit=crop&amp;w=1280&amp;q=75 1280w,
+								https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&amp;fit=crop&amp;w=1600&amp;q=75 1600w"
+							sizes="100vw"
+							alt=""
+							aria-hidden="true"
+							fetchpriority="high">
+						<video muted loop playsinline preload="none" crossorigin="anonymous" aria-hidden="true">
+							<source data-src="https://videos.pexels.com/video-files/28267635/12344963_1920_1080_25fps.mp4" type="video/mp4">
 						</video>
 					</div>
 				</div>
@@ -490,7 +535,7 @@
 					</div>
 					<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 						<article data-equipment-key="tent" data-unit-price="250" data-quantity="tent" data-icon="⌂" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80" alt="Туристичний намет серед дерев">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80" alt="Туристичний намет серед дерев" loading="lazy" decoding="async">
 							<div class="flex flex-1 flex-col items-start p-5">
 								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для кемпінгу</span>
 								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Намет двомісний</h3>
@@ -500,7 +545,7 @@
 							</div>
 						</article>
 						<article data-equipment-key="backpack" data-unit-price="200" data-quantity="person" data-icon="🎒" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1622560481156-01fc7e1693e6?auto=format&fit=crop&w=800&q=80" alt="Туристичний рюкзак">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1622560481156-01fc7e1693e6?auto=format&fit=crop&w=800&q=80" alt="Туристичний рюкзак" loading="lazy" decoding="async">
 							<div class="flex flex-1 flex-col items-start p-5">
 								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для тривалих маршрутів</span>
 								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Рюкзак 45 л</h3>
@@ -510,7 +555,7 @@
 							</div>
 						</article>
 						<article data-equipment-key="sleeping-bag" data-unit-price="180" data-quantity="person" data-icon="◒" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1558477280-1bfed08ea5db?auto=format&fit=crop&w=800&q=80" alt="Синій спальний мішок">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1558477280-1bfed08ea5db?auto=format&fit=crop&w=800&q=80" alt="Синій спальний мішок" loading="lazy" decoding="async">
 							<div class="flex flex-1 flex-col items-start p-5">
 								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для прохолодних ночей</span>
 								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Спальний мішок</h3>
@@ -520,7 +565,7 @@
 							</div>
 						</article>
 						<article data-equipment-key="mat" data-unit-price="90" data-quantity="person" data-icon="▤" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="assets/images/tourist-mat.png?v=5" alt="Надувні туристичні килимки різного кольору">
+							<img class="aspect-[4/3] w-full object-cover" src="assets/images/tourist-mat-optimized.jpg" alt="Надувні туристичні килимки різного кольору" loading="lazy" decoding="async" width="600" height="400">
 							<div class="flex flex-1 flex-col items-start p-5">
 								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Легкий і компактний</span>
 								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Килимок туристичний</h3>
@@ -530,7 +575,7 @@
 							</div>
 						</article>
 						<article data-equipment-key="stove" data-unit-price="160" data-quantity="group" data-icon="♨" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1522041350204-22285237eeca?auto=format&fit=crop&w=800&q=80" alt="Похідний пальник із посудом">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1522041350204-22285237eeca?auto=format&fit=crop&w=800&q=80" alt="Похідний пальник із посудом" loading="lazy" decoding="async">
 							<div class="flex flex-1 flex-col items-start p-5">
 								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для приготування їжі</span>
 								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Пальник і казанок</h3>
@@ -540,7 +585,7 @@
 							</div>
 						</article>
 						<article data-equipment-key="trekking-poles" data-unit-price="110" data-quantity="person" data-icon="♧" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1632411316785-33d395035a3c?auto=format&fit=crop&w=800&q=80" alt="Трекінгові палиці у траві">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1632411316785-33d395035a3c?auto=format&fit=crop&w=800&q=80" alt="Трекінгові палиці у траві" loading="lazy" decoding="async">
 							<div class="flex flex-1 flex-col items-start p-5">
 								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для гірських стежок</span>
 								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Трекінгові палиці</h3>
@@ -550,7 +595,7 @@
 							</div>
 						</article>
 						<article data-equipment-key="thermos" data-unit-price="70" data-quantity="group" data-icon="♨" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1683383277379-644816d886e2?auto=format&fit=crop&w=800&q=80" alt="Термос для походу">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1683383277379-644816d886e2?auto=format&fit=crop&w=800&q=80" alt="Термос для походу" loading="lazy" decoding="async">
 							<div class="flex flex-1 flex-col items-start p-5">
 								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для води в дорозі</span>
 								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Термос для походу</h3>
@@ -560,7 +605,7 @@
 							</div>
 						</article>
 						<article data-equipment-key="boots" data-unit-price="150" data-quantity="person" data-icon="◢" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1575987116913-e96e7d490b8a?auto=format&fit=crop&w=800&q=80" alt="Пара туристичних черевиків">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1575987116913-e96e7d490b8a?auto=format&fit=crop&w=800&q=80" alt="Пара туристичних черевиків" loading="lazy" decoding="async">
 							<div class="flex flex-1 flex-col items-start p-5">
 								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для складних стежок</span>
 								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Трекінгові черевики</h3>
@@ -570,7 +615,7 @@
 							</div>
 						</article>
 						<article data-equipment-key="headlamp" data-unit-price="60" data-quantity="person" data-icon="☼" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1517457773273-412ec74a18cd?auto=format&fit=crop&w=800&q=80" alt="Налобний ліхтар">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1517457773273-412ec74a18cd?auto=format&fit=crop&w=800&q=80" alt="Налобний ліхтар" loading="lazy" decoding="async">
 							<div class="flex flex-1 flex-col items-start p-5">
 								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для вечірніх стоянок</span>
 								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Ліхтар налобний</h3>
@@ -593,7 +638,7 @@
 					<div class="route-gallery grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 						<article class="route-card overflow-hidden rounded-lg border border-[#dfe5da] bg-white shadow-sm" data-recommendations="tent,sleeping-bag,mat,stove,headlamp,trekking-poles">
 							<a data-fancybox="routes" data-caption="Чорногірський хребет: Піп Іван — Говерла" href="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1800&amp;q=90" aria-label="Збільшити фото маршруту Чорногірський хребет">
-								<img class="aspect-[16/9] w-full object-cover transition duration-300 hover:scale-[1.03]" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Гірський хребет у Карпатах" loading="lazy">
+								<img class="aspect-[16/9] w-full object-cover transition duration-300 hover:scale-[1.03]" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Гірський хребет у Карпатах" loading="lazy" decoding="async">
 							</a>
 							<div class="p-6">
 								<p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#315f48]">Для досвідчених мандрівників</p>
@@ -613,7 +658,7 @@
 						</article>
 						<article class="route-card overflow-hidden rounded-lg border border-[#dfe5da] bg-white shadow-sm" data-recommendations="backpack,boots,thermos,headlamp">
 							<a data-fancybox="routes" data-caption="Озеро Синевир і лісові стежки" href="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=1800&amp;q=90" aria-label="Збільшити фото маршруту Озеро Синевир">
-								<img class="aspect-[16/9] w-full object-cover transition duration-300 hover:scale-[1.03]" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Гірське озеро серед лісу" loading="lazy">
+								<img class="aspect-[16/9] w-full object-cover transition duration-300 hover:scale-[1.03]" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Гірське озеро серед лісу" loading="lazy" decoding="async">
 							</a>
 							<div class="p-6">
 								<p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#315f48]">Для спокійного вікенду</p>
@@ -633,7 +678,7 @@
 						</article>
 						<article class="route-card overflow-hidden rounded-lg border border-[#dfe5da] bg-white shadow-sm" data-recommendations="backpack,boots,trekking-poles,thermos,headlamp">
 							<a data-fancybox="routes" data-caption="Боржава: Пилипець — гора Гимба" href="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=1800&amp;q=90" aria-label="Збільшити фото маршруту Боржава">
-								<img class="aspect-[16/9] w-full object-cover transition duration-300 hover:scale-[1.03]" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Гірська стежка на полонині Боржава" loading="lazy">
+								<img class="aspect-[16/9] w-full object-cover transition duration-300 hover:scale-[1.03]" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Гірська стежка на полонині Боржава" loading="lazy" decoding="async">
 							</a>
 							<div class="p-6">
 								<p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#315f48]">Для активного дня в горах</p>
@@ -653,7 +698,7 @@
 						</article>
 						<article class="route-card overflow-hidden rounded-lg border border-[#dfe5da] bg-white shadow-sm" data-recommendations="backpack,tent,sleeping-bag,mat,stove,boots,headlamp">
 							<a data-fancybox="routes" data-caption="Петрос із Козьмещика" href="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=1800&amp;q=90" aria-label="Збільшити фото маршруту Петрос">
-								<img class="aspect-[16/9] w-full object-cover transition duration-300 hover:scale-[1.03]" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Гори та долина біля маршруту на Петрос" loading="lazy">
+								<img class="aspect-[16/9] w-full object-cover transition duration-300 hover:scale-[1.03]" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Гори та долина біля маршруту на Петрос" loading="lazy" decoding="async">
 							</a>
 							<div class="p-6">
 								<p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#315f48]">Для досвідчених мандрівників</p>
@@ -673,7 +718,7 @@
 						</article>
 						<article class="route-card overflow-hidden rounded-lg border border-[#dfe5da] bg-white shadow-sm" data-recommendations="tent,sleeping-bag,mat,backpack,thermos,headlamp">
 							<a data-fancybox="routes" data-caption="Дземброня — водоспади та полонини" href="https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&amp;fit=crop&amp;w=1800&amp;q=90" aria-label="Збільшити фото маршруту Дземброня">
-								<img class="aspect-[16/9] w-full object-cover transition duration-300 hover:scale-[1.03]" src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Гірські полонини та водоспади в Карпатах" loading="lazy">
+								<img class="aspect-[16/9] w-full object-cover transition duration-300 hover:scale-[1.03]" src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Гірські полонини та водоспади в Карпатах" loading="lazy" decoding="async">
 							</a>
 							<div class="p-6">
 								<p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#315f48]">Для сімейного походу</p>
@@ -693,7 +738,7 @@
 						</article>
 						<article class="route-card overflow-hidden rounded-lg border border-[#dfe5da] bg-white shadow-sm" data-recommendations="backpack,boots,thermos,headlamp">
 							<a data-fancybox="routes" data-caption="Яремче: стежка Довбуша" href="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&amp;fit=crop&amp;w=1800&amp;q=90" aria-label="Збільшити фото маршруту Стежка Довбуша">
-								<img class="aspect-[16/9] w-full object-cover transition duration-300 hover:scale-[1.03]" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Лісова стежка в Карпатах" loading="lazy">
+								<img class="aspect-[16/9] w-full object-cover transition duration-300 hover:scale-[1.03]" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Лісова стежка в Карпатах" loading="lazy" decoding="async">
 							</a>
 							<div class="p-6">
 								<p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#315f48]">Для прогулянки лісом</p>
@@ -813,14 +858,14 @@
 					</div>
 					<figure class="video-embed">
 						<div class="video-frame">
-							<iframe
-								src="https://www.youtube.com/embed/9i2itFEPGbg?rel=0"
-								title="Коротке відео про походи та активний відпочинок"
-								loading="lazy"
-								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-								allowfullscreen
-								referrerpolicy="strict-origin-when-cross-origin">
-							</iframe>
+							<button
+								class="video-placeholder"
+								type="button"
+								data-youtube-src="https://www.youtube-nocookie.com/embed/9i2itFEPGbg?autoplay=1&amp;rel=0&amp;playsinline=1"
+								aria-label="Відтворити відео про походи та активний відпочинок">
+								<img src="https://img.youtube.com/vi/9i2itFEPGbg/maxresdefault.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+								<span class="video-placeholder-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
+							</button>
 						</div>
 					</figure>
 				</div>
@@ -838,42 +883,42 @@
 									<article class="flex h-full min-h-64 flex-col rounded-xl border border-[#e5e7df] bg-white p-6 shadow-sm">
 										<div class="mb-4 text-sm tracking-[0.2em] text-[#d9a746]" aria-label="Рейтинг 5 зірок">★★★★★</div>
 										<p class="mb-6 flex-1 text-sm leading-7 text-[#59665d]">«Зібралися в Карпати за два дні. Калькулятор підказав усе потрібне, а намет виявився легшим, ніж я очікувала.»</p>
-										<div class="flex items-center gap-3"><img class="h-12 w-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="Ірина Коваль" loading="lazy"><span><strong class="block text-sm text-[#20372e]">Ірина Коваль</strong><small class="mt-1 block text-xs text-[#899188]">Похід на Петрос · серпень 2025</small></span></div>
+										<div class="flex items-center gap-3"><img class="h-12 w-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="Ірина Коваль" loading="lazy" decoding="async"><span><strong class="block text-sm text-[#20372e]">Ірина Коваль</strong><small class="mt-1 block text-xs text-[#899188]">Похід на Петрос · серпень 2025</small></span></div>
 									</article>
 								</div>
 								<div class="swiper-slide h-auto">
 									<article class="flex h-full min-h-64 flex-col rounded-xl border border-[#e5e7df] bg-[#f7f4e9] p-6 shadow-sm">
 										<div class="mb-4 text-sm tracking-[0.2em] text-[#d9a746]" aria-label="Рейтинг 5 зірок">★★★★★</div>
 										<p class="mb-6 flex-1 text-sm leading-7 text-[#59665d]">«Нічого не довелося докуповувати. Все чисте, справне, а команда пояснила, як правильно встановити пальник.»</p>
-										<div class="flex items-center gap-3"><img class="h-12 w-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="Максим Левченко" loading="lazy"><span><strong class="block text-sm text-[#20372e]">Максим Левченко</strong><small class="mt-1 block text-xs text-[#899188]">Похід Свидовцем · липень 2025</small></span></div>
+										<div class="flex items-center gap-3"><img class="h-12 w-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="Максим Левченко" loading="lazy" decoding="async"><span><strong class="block text-sm text-[#20372e]">Максим Левченко</strong><small class="mt-1 block text-xs text-[#899188]">Похід Свидовцем · липень 2025</small></span></div>
 									</article>
 								</div>
 								<div class="swiper-slide h-auto">
 									<article class="flex h-full min-h-64 flex-col rounded-xl border border-[#e5e7df] bg-white p-6 shadow-sm">
 										<div class="mb-4 text-sm tracking-[0.2em] text-[#d9a746]" aria-label="Рейтинг 5 зірок">★★★★★</div>
 										<p class="mb-6 flex-1 text-sm leading-7 text-[#59665d]">«Дуже зручно для першого походу: не треба купувати спорядження навмання. Повернемося перед наступним маршрутом.»</p>
-										<div class="flex items-center gap-3"><img class="h-12 w-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="Наталя Савчук" loading="lazy"><span><strong class="block text-sm text-[#20372e]">Наталя Савчук</strong><small class="mt-1 block text-xs text-[#899188]">Вікенд у Ґорґанах · червень 2025</small></span></div>
+										<div class="flex items-center gap-3"><img class="h-12 w-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="Наталя Савчук" loading="lazy" decoding="async"><span><strong class="block text-sm text-[#20372e]">Наталя Савчук</strong><small class="mt-1 block text-xs text-[#899188]">Вікенд у Ґорґанах · червень 2025</small></span></div>
 									</article>
 								</div>
 								<div class="swiper-slide h-auto">
 									<article class="flex h-full min-h-64 flex-col rounded-xl border border-[#e5e7df] bg-white p-6 shadow-sm">
 										<div class="mb-4 text-sm tracking-[0.2em] text-[#d9a746]" aria-label="Рейтинг 5 зірок">★★★★★</div>
 										<p class="mb-6 flex-1 text-sm leading-7 text-[#59665d]">«Їздили з дітьми на кілька днів. Нам допомогли підібрати зручний набір для всієї родини, а видача й повернення пройшли швидко.»</p>
-										<div class="flex items-center gap-3"><img class="h-12 w-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="Олена Петренко" loading="lazy"><span><strong class="block text-sm text-[#20372e]">Олена Петренко</strong><small class="mt-1 block text-xs text-[#899188]">Сімейний похід · вересень 2025</small></span></div>
+										<div class="flex items-center gap-3"><img class="h-12 w-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="Олена Петренко" loading="lazy" decoding="async"><span><strong class="block text-sm text-[#20372e]">Олена Петренко</strong><small class="mt-1 block text-xs text-[#899188]">Сімейний похід · вересень 2025</small></span></div>
 									</article>
 								</div>
 								<div class="swiper-slide h-auto">
 									<article class="flex h-full min-h-64 flex-col rounded-xl border border-[#e5e7df] bg-[#f7f4e9] p-6 shadow-sm">
 										<div class="mb-4 text-sm tracking-[0.2em] text-[#d9a746]" aria-label="Рейтинг 5 зірок">★★★★★</div>
 										<p class="mb-6 flex-1 text-sm leading-7 text-[#59665d]">«Брав рюкзак і палиці на соло-маршрут. Спорядження було в гарному стані, а поради команди допомогли зібратися без зайвого.»</p>
-										<div class="flex items-center gap-3"><img class="h-12 w-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="Андрій Данилюк" loading="lazy"><span><strong class="block text-sm text-[#20372e]">Андрій Данилюк</strong><small class="mt-1 block text-xs text-[#899188]">Маршрут Чорногорою · серпень 2025</small></span></div>
+										<div class="flex items-center gap-3"><img class="h-12 w-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="Андрій Данилюк" loading="lazy" decoding="async"><span><strong class="block text-sm text-[#20372e]">Андрій Данилюк</strong><small class="mt-1 block text-xs text-[#899188]">Маршрут Чорногорою · серпень 2025</small></span></div>
 									</article>
 								</div>
 								<div class="swiper-slide h-auto">
 									<article class="flex h-full min-h-64 flex-col rounded-xl border border-[#e5e7df] bg-white p-6 shadow-sm">
 										<div class="mb-4 text-sm tracking-[0.2em] text-[#d9a746]" aria-label="Рейтинг 5 зірок">★★★★★</div>
 										<p class="mb-6 flex-1 text-sm leading-7 text-[#59665d]">«Зручно, що вартість видно заздалегідь. Забронювали комплект онлайн, забрали вчасно й одразу вирушили в дорогу.»</p>
-										<div class="flex items-center gap-3"><img class="h-12 w-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="Тарас Мельник" loading="lazy"><span><strong class="block text-sm text-[#20372e]">Тарас Мельник</strong><small class="mt-1 block text-xs text-[#899188]">Похід вихідного дня · жовтень 2025</small></span></div>
+										<div class="flex items-center gap-3"><img class="h-12 w-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="Тарас Мельник" loading="lazy" decoding="async"><span><strong class="block text-sm text-[#20372e]">Тарас Мельник</strong><small class="mt-1 block text-xs text-[#899188]">Похід вихідного дня · жовтень 2025</small></span></div>
 									</article>
 								</div>
 							</div>
@@ -893,7 +938,7 @@
 							<input type="hidden" name="_subject" value="Нове повідомлення з сайту ТурПрокат">
 							<input type="hidden" name="_template" value="table">
 							<input type="hidden" name="_captcha" value="true">
-							<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+							<input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
 							<div class="field-group">
 								<label for="contact-name">Ім’я</label>
 								<input id="contact-name" name="name" type="text" autocomplete="name" aria-describedby="contact-name-error" required>
@@ -931,7 +976,6 @@
 									src="https://www.google.com/maps?q=Львів%2C%20Україна&z=12&output=embed"
 									title="Мапа розташування офісу ТурПрокат у Львові"
 									loading="lazy"
-									allowfullscreen
 									referrerpolicy="strict-origin-when-cross-origin"
 									allow="fullscreen">
 								</iframe>
@@ -1043,7 +1087,10 @@
 		<div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-12 md:grid-cols-2 lg:grid-cols-4">
 			<div>
 				<a class="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#203c31]" href="#top" aria-label="ТурПрокат — на головну">
-					<img src="assets/images/logo.png" alt="" class="h-auto w-40 object-contain">
+					<span class="brand-logo">
+						<img src="assets/images/logo-optimized.png" alt="" aria-hidden="true" width="512" height="154" class="brand-logo-full">
+						<img src="assets/images/logo-optimized.png" alt="" aria-hidden="true" width="512" height="154" class="brand-logo-wordmark">
+					</span>
 				</a>
 				<p class="mt-4 max-w-xs text-sm leading-6 text-[#59665d]">Оренда туристичного спорядження для ваших маршрутів. Збирайтеся в похід без зайвих покупок і клопоту.</p>
 			</div>
@@ -1086,10 +1133,81 @@
 			</div>
 		</div>
 	</footer>
-	<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+	<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
 	<script>
+		(() => {
+			const heroVideo = document.querySelector(".hero-visual video");
+			const heroVideoSource = heroVideo?.querySelector("source[data-src]");
+			const heroImage = heroVideo?.parentElement.querySelector("img");
+			const youtubePlaceholder = document.querySelector(".video-placeholder");
+			const themeToggle = document.querySelector("#theme-toggle");
+			const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+			const root = document.documentElement;
+
+			if (themeToggle) {
+				const updateThemeToggle = () => {
+					const isDark = root.dataset.theme === "dark";
+					themeToggle.setAttribute("aria-pressed", String(isDark));
+					themeToggle.title = isDark ? "Увімкнути світлу тему" : "Увімкнути темну тему";
+				};
+
+				updateThemeToggle();
+				themeToggle.addEventListener("click", () => {
+					const theme = root.dataset.theme === "dark" ? "light" : "dark";
+					root.dataset.theme = theme;
+					root.dataset.themePreference = "user";
+					updateThemeToggle();
+
+					try {
+						localStorage.setItem("turprokat-theme", theme);
+					} catch (error) {
+						console.warn("Theme preference could not be saved:", error);
+					}
+				});
+
+				themeMedia.addEventListener("change", (event) => {
+					if (root.dataset.themePreference !== "system") return;
+					root.dataset.theme = event.matches ? "dark" : "light";
+					updateThemeToggle();
+				});
+			}
+
+			if (youtubePlaceholder?.dataset.youtubeSrc) {
+				youtubePlaceholder.addEventListener("click", () => {
+					const iframe = document.createElement("iframe");
+					iframe.src = youtubePlaceholder.dataset.youtubeSrc;
+					iframe.title = "Коротке відео про походи та активний відпочинок";
+					iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+					iframe.referrerPolicy = "strict-origin-when-cross-origin";
+					youtubePlaceholder.replaceWith(iframe);
+				});
+			}
+
+			if (heroVideo && heroVideoSource && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+				const startHeroVideo = () => {
+					if (heroImage?.currentSrc) {
+						heroVideo.poster = heroImage.currentSrc;
+					}
+					heroVideoSource.src = heroVideoSource.dataset.src;
+					heroVideo.load();
+					heroVideo.play().catch((error) => {
+						if (error.name !== "AbortError") {
+							console.warn("Hero video could not start:", error);
+						}
+					});
+				};
+				const scheduleHeroVideo = () => window.setTimeout(startHeroVideo, 1800);
+
+				if (document.readyState === "complete") {
+					scheduleHeroVideo();
+				} else {
+					window.addEventListener("load", scheduleHeroVideo, { once: true });
+				}
+			}
+		})();
+
 		document.addEventListener("DOMContentLoaded", () => {
 			new Swiper(".reviews-swiper", {
 				slidesPerView: 1,
