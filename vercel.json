@@ -5,7 +5,7 @@
 			"headers": [
 				{
 					"key": "Content-Security-Policy",
-					"value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://formsubmit.co; script-src 'self' https://cdn.jsdelivr.net 'sha256-yuBKn5hiEFimR7Vkx2ZXxm8/V6pDVL7+Kt6Ad9+vMVA=' 'sha256-OC1EcrR3eaIWxX4TVnVuEjcZ5p52FmhU/55+38x0IaQ=' 'sha256-nD80HxUmndtSr4FVrvVn1uswVejdkhTp2/4GOAdmssw=' 'sha256-RFamo0k7ULSZkaZgXuV80R9HzdjDmMT/tptQvFaUR5o='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' blob: https://videos.pexels.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; connect-src 'self' https://formsubmit.co; upgrade-insecure-requests"
+					"value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://formsubmit.co; script-src 'self' https://cdn.jsdelivr.net 'sha256-yuBKn5hiEFimR7Vkx2ZXxm8/V6pDVL7+Kt6Ad9+vMVA=' 'sha256-OC1EcrR3eaIWxX4TVnVuEjcZ5p52FmhU/55+38x0IaQ=' 'sha256-nD80HxUmndtSr4FVrvVn1uswVejdkhTp2/4GOAdmssw=' 'sha256-VN3Qr3cuOuMA8a/KE3DiudRkQ2oZ7IdwNC8qDtpo2kE='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' blob: https://videos.pexels.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; connect-src 'self' https://formsubmit.co; upgrade-insecure-requests"
 				},
 				{
 					"key": "X-Content-Type-Options",

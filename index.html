@@ -1186,7 +1186,11 @@
 			}
 
 			if (heroVideo && heroVideoSource && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+				let heroVideoStarted = false;
 				const startHeroVideo = () => {
+					if (heroVideoStarted) return;
+					heroVideoStarted = true;
+
 					if (heroImage?.currentSrc) {
 						heroVideo.poster = heroImage.currentSrc;
 					}
@@ -1198,12 +1202,12 @@
 						}
 					});
 				};
-				const scheduleHeroVideo = () => window.setTimeout(startHeroVideo, 1800);
 
-				if (document.readyState === "complete") {
-					scheduleHeroVideo();
+				if (!heroImage || heroImage.complete) {
+					startHeroVideo();
 				} else {
-					window.addEventListener("load", scheduleHeroVideo, { once: true });
+					heroImage.addEventListener("load", startHeroVideo, { once: true });
+					heroImage.addEventListener("error", startHeroVideo, { once: true });
 				}
 			}
 		})();
