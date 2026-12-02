@@ -181,6 +181,9 @@ h1 { max-width: 490px; margin: 21px 0 17px; color: var(--ink); font-size: clamp(
 .recommendation-add-button:hover:not(:disabled) { background: #e8eee6; }
 .recommendation-add-button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .recommendation-add-button:disabled { color: var(--muted); cursor: default; }
+.route-calculator-link { display: inline-flex; margin-top: 12px; color: var(--green); font-size: 11px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.route-calculator-link:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.route-calculator-link[hidden] { display: none; }
 .price-summary { display: flex; align-items: center; justify-content: space-between; margin: auto 0 16px; padding-top: 19px; }
 .calculator-section .price-summary { gap: 16px; margin-bottom: 14px; padding: 16px 18px; border: 1px solid #e0e9de; border-radius: 12px; background: #eef4ed; }
 .price-summary span { color: #576359; font-size: 11px; font-weight: 700; }

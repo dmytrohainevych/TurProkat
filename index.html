@@ -275,6 +275,10 @@
 									button.textContent = isAdded ? "У списку" : "Додати";
 									button.disabled = isAdded;
 								});
+								const calculatorLink = route.querySelector(".route-calculator-link");
+								if (!calculatorLink) throw new Error("Route card is missing its calculator link.");
+								calculatorLink.hidden = ![...route.querySelectorAll("[data-add-equipment]")]
+									.some((button) => getEquipmentCheckbox(button.dataset.addEquipment)?.checked);
 							});
 						};
 
@@ -391,6 +395,12 @@
 							if (!toggle.id) toggle.id = createUniqueId(`${calculator.id}-route-${routeIndex + 1}-toggle`);
 							const list = panel.querySelector("ul");
 							if (!list) throw new Error("Route recommendations are missing their list.");
+							const calculatorLink = document.createElement("a");
+							calculatorLink.className = "route-calculator-link";
+							calculatorLink.href = `#${calculator.id}`;
+							calculatorLink.textContent = "Перейти до калькулятора";
+							calculatorLink.hidden = true;
+							panel.append(calculatorLink);
 
 							route.dataset.recommendations.split(",").forEach((key) => {
 								const product = productCards.find((card) => card.dataset.equipmentKey === key);
