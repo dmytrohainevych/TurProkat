@@ -42,7 +42,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="css/style.css?v=5">
+	<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body class="page-shell">
 	<!-- Landmarks допомагають допоміжним технологіям розпізнавати області сторінки. -->
@@ -57,13 +57,13 @@
 
 			<nav class="hidden items-center gap-6 md:ml-auto md:flex" aria-label="Головна навігація">
 				<a class="text-sm text-[#26352e] transition-colors hover:text-[#315f48] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#203c31]" href="#calculator">Калькулятор</a>
-				<a class="text-sm text-[#26352e] transition-colors hover:text-[#315f48] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#203c31]" href="#routes">Маршрути</a>
+				<a class="text-sm text-[#26352e] transition-colors hover:text-[#315f48] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#203c31]" href="#featured-equipment-title">Популярні товари</a>
 				<a class="text-sm text-[#26352e] transition-colors hover:text-[#315f48] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#203c31]" href="#benefits">Переваги</a>
 				<a class="text-sm text-[#26352e] transition-colors hover:text-[#315f48] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#203c31]" href="#steps">Як це працює</a>
 				<a class="text-sm text-[#26352e] transition-colors hover:text-[#315f48] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#203c31]" href="#reviews">Відгуки</a>
 			</nav>
 
-			<a class="hidden min-h-11 items-center justify-center gap-2 rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315747] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31] md:inline-flex" href="#calculator">Розрахувати оренду</a>
+			<a class="hidden min-h-11 items-center justify-center gap-2 rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315747] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31] md:inline-flex" href="#routes-title">Маршрути</a>
 
 			<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Темна тема" aria-pressed="false" title="Увімкнути темну тему">
 				<svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -83,13 +83,14 @@
 				</summary>
 				<nav class="absolute right-0 top-full z-30 mt-2 block min-w-56 rounded-md border border-black/10 bg-white p-2 shadow-lg" aria-label="Мобільна навігація">
 					<a class="block rounded px-3 py-2 text-sm text-[#26352e] hover:bg-[#f1f3ef] hover:underline focus-visible:outline-2 focus-visible:outline-[#203c31]" href="#calculator">Калькулятор</a>
-					<a class="block rounded px-3 py-2 text-sm text-[#26352e] hover:bg-[#f1f3ef] hover:underline focus-visible:outline-2 focus-visible:outline-[#203c31]" href="#routes">Маршрути</a>
+					<a class="block rounded px-3 py-2 text-sm text-[#26352e] hover:bg-[#f1f3ef] hover:underline focus-visible:outline-2 focus-visible:outline-[#203c31]" href="#featured-equipment-title">Популярні товари</a>
 					<a class="block rounded px-3 py-2 text-sm text-[#26352e] hover:bg-[#f1f3ef] hover:underline focus-visible:outline-2 focus-visible:outline-[#203c31]" href="#benefits">Переваги</a>
 					<a class="block rounded px-3 py-2 text-sm text-[#26352e] hover:bg-[#f1f3ef] hover:underline focus-visible:outline-2 focus-visible:outline-[#203c31]" href="#steps">Як це працює</a>
 					<a class="block rounded px-3 py-2 text-sm text-[#26352e] hover:bg-[#f1f3ef] hover:underline focus-visible:outline-2 focus-visible:outline-[#203c31]" href="#reviews">Відгуки</a>
-					<a class="mt-2 block rounded-md bg-[#203c31] px-3 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#315747] hover:underline focus-visible:outline-2 focus-visible:outline-[#203c31]" href="#calculator">Розрахувати оренду</a>
+					<a class="mt-2 block rounded-md bg-[#203c31] px-3 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#315747] hover:underline focus-visible:outline-2 focus-visible:outline-[#203c31]" href="#routes-title">Маршрути</a>
 				</nav>
 			</details>
+		</div>
 	</header>
 
 	<main class="main-content" id="top">
@@ -527,107 +528,6 @@
 				})();
 			</script>
 
-			<section class="bg-[#f8f8f3] px-5 py-16" aria-labelledby="featured-equipment-title">
-				<div class="mx-auto max-w-6xl">
-					<div class="mb-8 text-center">
-						<p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#315f48]">Вибір мандрівників</p>
-						<h2 id="featured-equipment-title" class="text-3xl font-bold text-[#20372e]">Популярне спорядження</h2>
-					</div>
-					<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-						<article data-equipment-key="tent" data-unit-price="250" data-quantity="tent" data-icon="⌂" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80" alt="Туристичний намет серед дерев" loading="lazy" decoding="async">
-							<div class="flex flex-1 flex-col items-start p-5">
-								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для кемпінгу</span>
-								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Намет двомісний</h3>
-								<p class="mb-5 text-sm leading-6 text-[#737c73]">Легкий намет із захистом від дощу та вітру для ночівель на маршруті.</p>
-								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Місткість</dt><dd class="mt-1 font-semibold text-[#20372e]">2 людини</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 250/день</dd></div></dl>
-								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
-							</div>
-						</article>
-						<article data-equipment-key="backpack" data-unit-price="200" data-quantity="person" data-icon="🎒" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1622560481156-01fc7e1693e6?auto=format&fit=crop&w=800&q=80" alt="Туристичний рюкзак" loading="lazy" decoding="async">
-							<div class="flex flex-1 flex-col items-start p-5">
-								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для тривалих маршрутів</span>
-								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Рюкзак 45 л</h3>
-								<p class="mb-5 text-sm leading-6 text-[#737c73]">Зручна спинка й регульовані лямки допоможуть рівномірно розподілити вагу.</p>
-								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Об'єм</dt><dd class="mt-1 font-semibold text-[#20372e]">45 літрів</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 200/день</dd></div></dl>
-								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
-							</div>
-						</article>
-						<article data-equipment-key="sleeping-bag" data-unit-price="180" data-quantity="person" data-icon="◒" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1558477280-1bfed08ea5db?auto=format&fit=crop&w=800&q=80" alt="Синій спальний мішок" loading="lazy" decoding="async">
-							<div class="flex flex-1 flex-col items-start p-5">
-								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для прохолодних ночей</span>
-								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Спальний мішок</h3>
-								<p class="mb-5 text-sm leading-6 text-[#737c73]">Компактний спальник для комфортного відпочинку після активного дня.</p>
-								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Температура комфорту</dt><dd class="mt-1 font-semibold text-[#20372e]">від +5 °C</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 180/день</dd></div></dl>
-								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
-							</div>
-						</article>
-						<article data-equipment-key="mat" data-unit-price="90" data-quantity="person" data-icon="▤" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="assets/images/tourist-mat-optimized.jpg" alt="Надувні туристичні килимки різного кольору" loading="lazy" decoding="async" width="600" height="400">
-							<div class="flex flex-1 flex-col items-start p-5">
-								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Легкий і компактний</span>
-								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Килимок туристичний</h3>
-								<p class="mb-5 text-sm leading-6 text-[#737c73]">Ізоляційний килимок для зручного сну в наметі та відпочинку на привалі.</p>
-								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Тип</dt><dd class="mt-1 font-semibold text-[#20372e]">Самонадувний</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 90/день</dd></div></dl>
-								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
-							</div>
-						</article>
-						<article data-equipment-key="stove" data-unit-price="160" data-quantity="group" data-icon="♨" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1522041350204-22285237eeca?auto=format&fit=crop&w=800&q=80" alt="Похідний пальник із посудом" loading="lazy" decoding="async">
-							<div class="flex flex-1 flex-col items-start p-5">
-								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для приготування їжі</span>
-								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Пальник і казанок</h3>
-								<p class="mb-5 text-sm leading-6 text-[#737c73]">Компактний набір для гарячої їжі та напоїв у поході.</p>
-								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Комплект</dt><dd class="mt-1 font-semibold text-[#20372e]">Пальник + казанок</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 160/день</dd></div></dl>
-								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
-							</div>
-						</article>
-						<article data-equipment-key="trekking-poles" data-unit-price="110" data-quantity="person" data-icon="♧" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1632411316785-33d395035a3c?auto=format&fit=crop&w=800&q=80" alt="Трекінгові палиці у траві" loading="lazy" decoding="async">
-							<div class="flex flex-1 flex-col items-start p-5">
-								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для гірських стежок</span>
-								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Трекінгові палиці</h3>
-								<p class="mb-5 text-sm leading-6 text-[#737c73]">Допомагають тримати рівновагу та зменшують навантаження на коліна.</p>
-								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Кількість</dt><dd class="mt-1 font-semibold text-[#20372e]">Пара</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 110/день</dd></div></dl>
-								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
-							</div>
-						</article>
-						<article data-equipment-key="thermos" data-unit-price="70" data-quantity="group" data-icon="♨" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1683383277379-644816d886e2?auto=format&fit=crop&w=800&q=80" alt="Термос для походу" loading="lazy" decoding="async">
-							<div class="flex flex-1 flex-col items-start p-5">
-								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для води в дорозі</span>
-								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Термос для походу</h3>
-								<p class="mb-5 text-sm leading-6 text-[#737c73]">Зберігає напої гарячими або прохолодними під час маршруту.</p>
-								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Об'єм</dt><dd class="mt-1 font-semibold text-[#20372e]">0,75 л</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 70/день</dd></div></dl>
-								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
-							</div>
-						</article>
-						<article data-equipment-key="boots" data-unit-price="150" data-quantity="person" data-icon="◢" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1575987116913-e96e7d490b8a?auto=format&fit=crop&w=800&q=80" alt="Пара туристичних черевиків" loading="lazy" decoding="async">
-							<div class="flex flex-1 flex-col items-start p-5">
-								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для складних стежок</span>
-								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Трекінгові черевики</h3>
-								<p class="mb-5 text-sm leading-6 text-[#737c73]">Зручне взуття з надійною підошвою для впевненого кроку на маршруті.</p>
-								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Доступні розміри</dt><dd class="mt-1 font-semibold text-[#20372e]">36–46</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 150/день</dd></div></dl>
-								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
-							</div>
-						</article>
-						<article data-equipment-key="headlamp" data-unit-price="60" data-quantity="person" data-icon="☼" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
-							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1517457773273-412ec74a18cd?auto=format&fit=crop&w=800&q=80" alt="Налобний ліхтар" loading="lazy" decoding="async">
-							<div class="flex flex-1 flex-col items-start p-5">
-								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для вечірніх стоянок</span>
-								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Ліхтар налобний</h3>
-								<p class="mb-5 text-sm leading-6 text-[#737c73]">Звільняє руки й освітлює дорогу після заходу сонця.</p>
-								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Живлення</dt><dd class="mt-1 font-semibold text-[#20372e]">USB</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 60/день</dd></div></dl>
-								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
-							</div>
-						</article>
-					</div>
-				</div>
-			</section>
-
 			<section class="bg-[#eef1e9] px-5 py-16" id="routes" aria-labelledby="routes-title">
 				<div class="mx-auto max-w-6xl">
 					<div class="mb-8 text-center">
@@ -754,6 +654,107 @@
 									<h4>Рекомендоване спорядження</h4>
 									<ul></ul>
 								</div>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<section class="bg-[#f8f8f3] px-5 py-16" aria-labelledby="featured-equipment-title">
+				<div class="mx-auto max-w-6xl">
+					<div class="mb-8 text-center">
+						<p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#315f48]">Вибір мандрівників</p>
+						<h2 id="featured-equipment-title" class="text-3xl font-bold text-[#20372e]">Популярне спорядження</h2>
+					</div>
+					<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+						<article data-equipment-key="tent" data-unit-price="250" data-quantity="tent" data-icon="⌂" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80" alt="Туристичний намет серед дерев" loading="lazy" decoding="async">
+							<div class="flex flex-1 flex-col items-start p-5">
+								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для кемпінгу</span>
+								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Намет двомісний</h3>
+								<p class="mb-5 text-sm leading-6 text-[#737c73]">Легкий намет із захистом від дощу та вітру для ночівель на маршруті.</p>
+								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Місткість</dt><dd class="mt-1 font-semibold text-[#20372e]">2 людини</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 250/день</dd></div></dl>
+								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
+							</div>
+						</article>
+						<article data-equipment-key="backpack" data-unit-price="200" data-quantity="person" data-icon="🎒" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1622560481156-01fc7e1693e6?auto=format&fit=crop&w=800&q=80" alt="Туристичний рюкзак" loading="lazy" decoding="async">
+							<div class="flex flex-1 flex-col items-start p-5">
+								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для тривалих маршрутів</span>
+								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Рюкзак 45 л</h3>
+								<p class="mb-5 text-sm leading-6 text-[#737c73]">Зручна спинка й регульовані лямки допоможуть рівномірно розподілити вагу.</p>
+								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Об'єм</dt><dd class="mt-1 font-semibold text-[#20372e]">45 літрів</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 200/день</dd></div></dl>
+								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
+							</div>
+						</article>
+						<article data-equipment-key="sleeping-bag" data-unit-price="180" data-quantity="person" data-icon="◒" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1558477280-1bfed08ea5db?auto=format&fit=crop&w=800&q=80" alt="Синій спальний мішок" loading="lazy" decoding="async">
+							<div class="flex flex-1 flex-col items-start p-5">
+								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для прохолодних ночей</span>
+								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Спальний мішок</h3>
+								<p class="mb-5 text-sm leading-6 text-[#737c73]">Компактний спальник для комфортного відпочинку після активного дня.</p>
+								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Температура комфорту</dt><dd class="mt-1 font-semibold text-[#20372e]">від +5 °C</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 180/день</dd></div></dl>
+								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
+							</div>
+						</article>
+						<article data-equipment-key="mat" data-unit-price="90" data-quantity="person" data-icon="▤" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
+							<img class="aspect-[4/3] w-full object-cover" src="assets/images/tourist-mat-optimized.jpg" alt="Надувні туристичні килимки різного кольору" loading="lazy" decoding="async" width="600" height="400">
+							<div class="flex flex-1 flex-col items-start p-5">
+								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Легкий і компактний</span>
+								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Килимок туристичний</h3>
+								<p class="mb-5 text-sm leading-6 text-[#737c73]">Ізоляційний килимок для зручного сну в наметі та відпочинку на привалі.</p>
+								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Тип</dt><dd class="mt-1 font-semibold text-[#20372e]">Самонадувний</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 90/день</dd></div></dl>
+								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
+							</div>
+						</article>
+						<article data-equipment-key="stove" data-unit-price="160" data-quantity="group" data-icon="♨" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1522041350204-22285237eeca?auto=format&fit=crop&w=800&q=80" alt="Похідний пальник із посудом" loading="lazy" decoding="async">
+							<div class="flex flex-1 flex-col items-start p-5">
+								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для приготування їжі</span>
+								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Пальник і казанок</h3>
+								<p class="mb-5 text-sm leading-6 text-[#737c73]">Компактний набір для гарячої їжі та напоїв у поході.</p>
+								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Комплект</dt><dd class="mt-1 font-semibold text-[#20372e]">Пальник + казанок</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 160/день</dd></div></dl>
+								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
+							</div>
+						</article>
+						<article data-equipment-key="trekking-poles" data-unit-price="110" data-quantity="person" data-icon="♧" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1632411316785-33d395035a3c?auto=format&fit=crop&w=800&q=80" alt="Трекінгові палиці у траві" loading="lazy" decoding="async">
+							<div class="flex flex-1 flex-col items-start p-5">
+								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для гірських стежок</span>
+								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Трекінгові палиці</h3>
+								<p class="mb-5 text-sm leading-6 text-[#737c73]">Допомагають тримати рівновагу та зменшують навантаження на коліна.</p>
+								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Кількість</dt><dd class="mt-1 font-semibold text-[#20372e]">Пара</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 110/день</dd></div></dl>
+								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
+							</div>
+						</article>
+						<article data-equipment-key="thermos" data-unit-price="70" data-quantity="group" data-icon="♨" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1683383277379-644816d886e2?auto=format&fit=crop&w=800&q=80" alt="Термос для походу" loading="lazy" decoding="async">
+							<div class="flex flex-1 flex-col items-start p-5">
+								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для води в дорозі</span>
+								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Термос для походу</h3>
+								<p class="mb-5 text-sm leading-6 text-[#737c73]">Зберігає напої гарячими або прохолодними під час маршруту.</p>
+								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Об'єм</dt><dd class="mt-1 font-semibold text-[#20372e]">0,75 л</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 70/день</dd></div></dl>
+								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
+							</div>
+						</article>
+						<article data-equipment-key="boots" data-unit-price="150" data-quantity="person" data-icon="◢" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1575987116913-e96e7d490b8a?auto=format&fit=crop&w=800&q=80" alt="Пара туристичних черевиків" loading="lazy" decoding="async">
+							<div class="flex flex-1 flex-col items-start p-5">
+								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для складних стежок</span>
+								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Трекінгові черевики</h3>
+								<p class="mb-5 text-sm leading-6 text-[#737c73]">Зручне взуття з надійною підошвою для впевненого кроку на маршруті.</p>
+								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Доступні розміри</dt><dd class="mt-1 font-semibold text-[#20372e]">36–46</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 150/день</dd></div></dl>
+								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
+							</div>
+						</article>
+						<article data-equipment-key="headlamp" data-unit-price="60" data-quantity="person" data-icon="☼" class="group flex h-full flex-col overflow-hidden rounded-lg border border-[#e5e7df] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#315f48]">
+							<img class="aspect-[4/3] w-full object-cover" src="https://images.unsplash.com/photo-1517457773273-412ec74a18cd?auto=format&fit=crop&w=800&q=80" alt="Налобний ліхтар" loading="lazy" decoding="async">
+							<div class="flex flex-1 flex-col items-start p-5">
+								<span class="mb-3 rounded-full bg-[#eef1e9] px-3 py-1 text-xs font-semibold text-[#315f48]">Для вечірніх стоянок</span>
+								<h3 class="mb-2 text-xl font-bold text-[#20372e]">Ліхтар налобний</h3>
+								<p class="mb-5 text-sm leading-6 text-[#737c73]">Звільняє руки й освітлює дорогу після заходу сонця.</p>
+								<dl class="mb-5 grid w-full grid-cols-2 gap-3 border-y border-[#e5e7df] py-3 text-sm"><div><dt class="text-xs text-[#737c73]">Живлення</dt><dd class="mt-1 font-semibold text-[#20372e]">USB</dd></div><div><dt class="text-xs text-[#737c73]">Оренда від</dt><dd class="mt-1 font-semibold text-[#20372e]">₴ 60/день</dd></div></dl>
+								<a class="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-[#203c31] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#315f48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203c31]" href="#calculator">Дізнатися більше</a>
 							</div>
 						</article>
 					</div>
